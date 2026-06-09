@@ -1,0 +1,41 @@
+#include <Wire.h>
+#include <MPU6050.h>
+#include <SoftwareSerial.h>
+
+MPU6050 mpu;
+SoftwareSerial BT(10, 11);
+
+void setup() {
+  Wire.begin();
+  mpu.initialize();
+
+  BT.begin(9600);
+  Serial.begin(9600);
+
+  Serial.println("Controller Ready");
+}
+
+void loop() {
+
+  int16_t ax, ay, az;
+  int16_t gx, gy, gz;
+
+  mpu.getMotion6(&ax, &ay, &az, &gx, &gy, &gz);
+
+  if (ax > 5000) {
+    BT.println("R");
+    Serial.println("RIGHT");
+  }
+
+  else if (ax < -5000) {
+    BT.println("L");
+    Serial.println("LEFT");
+  }
+
+  else {
+    BT.println("C");
+    Serial.println("CENTER");
+  }
+
+  delay(300);
+}
